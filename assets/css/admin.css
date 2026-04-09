@@ -1,0 +1,89 @@
+/* Cynet Registration Admin Styles */
+
+.cynet-admin-wrap {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cynet-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.cynet-stat-card {
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cynet-stat-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+.cynet-stat-card p {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.cynet-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.cynet-badge-pending {
+    background: #FF9800;
+    color: white;
+}
+
+.cynet-badge-active {
+    background: #4CAF50;
+    color: white;
+}
+
+.cynet-badge-inactive {
+    background: #f44336;
+    color: white;
+}
+
+.cynet-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.cynet-verified {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.cynet-not-verified {
+    color: #FF9800;
+    font-weight: 600;
+}
+
+.cynet-settings-section {
+    background: white;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.cynet-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}

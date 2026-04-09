@@ -1,0 +1,358 @@
+/* Cynet Registration Frontend Styles */
+
+.cynet-reg-trigger-btn {
+    background: linear-gradient(135deg, rgba(0, 163, 211, 1) 0%, rgba(140, 195, 19, 1) 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 400;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.cynet-reg-trigger-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.cynet-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999;
+    animation: fadeIn 0.3s ease;
+}
+
+.cynet-modal-overlay.active {
+    display: flex !important;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.cynet-modal-container {
+    background: white;
+    border-radius: 24px;
+    max-width:600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    position: relative;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cynet-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.cynet-close-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.cynet-close-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+}
+
+.cynet-modal-header {
+    background: linear-gradient(135deg, rgba(0, 163, 211, 1) 0%, rgba(140, 195, 19, 1) 100%);
+    padding: 50px 40px 40px;
+    border-radius: 24px 24px 0 0;
+    color: white;
+    text-align: center;
+}
+
+.cynet-modal-header h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+}
+
+.cynet-modal-header p {
+    font-size: 16px;
+    opacity: 0.95;
+    margin: 0;
+}
+
+.cynet-modal-body {
+    padding: 40px;
+}
+
+.cynet-form-group {
+    margin-bottom: 24px;
+}
+
+.cynet-form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.cynet-input-wrapper {
+    position: relative;
+}
+
+.cynet-input-wrapper svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    stroke: #999;
+    transition: stroke 0.3s ease;
+    pointer-events: none;
+}
+
+.cynet-form-group input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    box-sizing: border-box;
+}
+
+.cynet-form-group select {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.cynet-form-group input:focus,
+.cynet-form-group select:focus {
+    outline: none;
+    border-color: rgba(0, 163, 211, 1);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 163, 211, 0.1);
+}
+
+.cynet-form-group input:focus ~ svg,
+.cynet-form-group select:focus ~ svg {
+    stroke: rgba(0, 163, 211, 1);
+}
+
+.cynet-form-group.error input {
+    border-color: #f44336;
+}
+
+.cynet-error-message {
+    color: #f44336;
+    font-size: 13px;
+    margin-top: 6px;
+    display: none;
+}
+
+.cynet-form-group.error .cynet-error-message {
+    display: block;
+}
+
+.cynet-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 480px) {
+    .cynet-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cynet-checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.cynet-checkbox-group input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: rgba(0, 163, 211, 1);
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.cynet-checkbox-group label {
+    margin: 0;
+    font-weight: 400;
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.cynet-checkbox-group a {
+    color: rgba(0, 163, 211, 1);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cynet-checkbox-group a:hover {
+    text-decoration: underline;
+}
+
+.cynet-submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, rgba(0, 163, 211, 1) 0%, rgba(140, 195, 19, 1) 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 163, 211, 0.3);
+}
+
+.cynet-submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 163, 211, 0.4);
+}
+
+.cynet-submit-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.cynet-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.cynet-loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+.cynet-loading.active {
+    display: block;
+}
+
+.cynet-spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid rgba(0, 163, 211, 1);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.cynet-success-message {
+    display: none;
+    text-align: center;
+    padding: 40px;
+}
+
+.cynet-success-message.active {
+    display: block;
+}
+
+.cynet-success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, rgba(0, 163, 211, 1) 0%, rgba(140, 195, 19, 1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+.cynet-success-icon svg {
+    width: 40px;
+    height: 40px;
+    stroke: white;
+}
+
+.cynet-success-message h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: #333;
+}
+
+.cynet-success-message p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.cynet-login-link {
+    text-align: center;
+    margin-top: 24px;
+    color: #666;
+    font-size: 14px;
+}
+
+.cynet-login-link a {
+    color: rgba(0, 163, 211, 1);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cynet-login-link a:hover {
+    text-decoration: underline;
+}
