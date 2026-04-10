@@ -4,11 +4,11 @@
  * Plugin URI: https://bluestroninstitute.com
  * Description: A comprehensive registration system that captures user data, stores it in the database, and sends email notifications.
  * Version: 1.0.0
- * Author: Cynet East Africa
- * Author URI: https://cyneteastafrica.com
+ * Author: Churchill Otiende
+ * Author URI: https://oteemedia.vercel.app
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: cynet-registration
+ * Text Domain: training-course-registration
  * Domain Path: /languages
  */
 
@@ -18,15 +18,15 @@ if (!defined('ABSPATH')) {
 }
 
 // Define plugin constants
-define('CYNET_REG_VERSION', '1.0.0');
-define('CYNET_REG_PLUGIN_DIR', plugin_dir_path(__FILE__));
-define('CYNET_REG_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('CYNET_REG_PLUGIN_BASENAME', plugin_basename(__FILE__));
+define('REG_VERSION', '1.0.0');
+define('REG_PLUGIN_DIR', plugin_dir_path(__FILE__));
+define('REG_PLUGIN_URL', plugin_dir_url(__FILE__));
+define('REG_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
 /**
  * Main Plugin Class
  */
-class Cynet_Registration_Manager {
+class Registration_Manager {
     
     private static $instance = null;
     
@@ -52,13 +52,13 @@ class Cynet_Registration_Manager {
      * Load required dependencies
      */
     private function load_dependencies() {
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-database.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-ajax-handler.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-email-handler.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-admin.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-shortcode.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-learnpress-integration.php';
-        require_once CYNET_REG_PLUGIN_DIR . 'includes/class-seo-optimization.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-database.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-ajax-handler.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-email-handler.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-admin.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-shortcode.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-learnpress-integration.php';
+        require_once REG_PLUGIN_DIR . 'includes/class-seo-optimization.php';
     }
     
     /**
@@ -66,8 +66,8 @@ class Cynet_Registration_Manager {
      */
     private function define_hooks() {
         // Activation and deactivation hooks
-        register_activation_hook(__FILE__, array('Cynet_Registration_Database', 'activate'));
-        register_deactivation_hook(__FILE__, array('Cynet_Registration_Database', 'deactivate'));
+        register_activation_hook(__FILE__, array('Registration_Database', 'activate'));
+        register_deactivation_hook(__FILE__, array('Registration_Database', 'deactivate'));
         
         // Initialize components
         add_action('plugins_loaded', array($this, 'init_components'));
@@ -77,16 +77,16 @@ class Cynet_Registration_Manager {
         add_action('admin_enqueue_scripts', array($this, 'enqueue_admin_assets'));
         
         // Add settings link
-        add_filter('plugin_action_links_' . CYNET_REG_PLUGIN_BASENAME, array($this, 'add_settings_link'));
+        add_filter('plugin_action_links_' . REG_PLUGIN_BASENAME, array($this, 'add_settings_link'));
     }
     
     /**
      * Initialize plugin components
      */
     public function init_components() {
-        new Cynet_Registration_Ajax_Handler();
-        new Cynet_Registration_Admin();
-        new Cynet_Registration_Shortcode();
+        new Registration_Ajax_Handler();
+        new Registration_Admin();
+        new Registration_Shortcode();
     }
     
     /**
@@ -95,16 +95,16 @@ class Cynet_Registration_Manager {
     public function enqueue_frontend_assets() {
         wp_enqueue_style(
             'cynet-registration-style',
-            CYNET_REG_PLUGIN_URL . 'assets/css/frontend.css',
+            REG_PLUGIN_URL . 'assets/css/frontend.css',
             array(),
-            CYNET_REG_VERSION
+            REG_VERSION
         );
         
         wp_enqueue_script(
             'cynet-registration-script',
-            CYNET_REG_PLUGIN_URL . 'assets/js/frontend.js',
+            REG_PLUGIN_URL . 'assets/js/frontend.js',
             array('jquery'),
-            CYNET_REG_VERSION,
+            REG_VERSION,
             true
         );
         
@@ -129,16 +129,16 @@ class Cynet_Registration_Manager {
         
         wp_enqueue_style(
             'cynet-registration-admin-style',
-            CYNET_REG_PLUGIN_URL . 'assets/css/admin.css',
+            REG_PLUGIN_URL . 'assets/css/admin.css',
             array(),
-            CYNET_REG_VERSION
+            REG_VERSION
         );
         
         wp_enqueue_script(
             'cynet-registration-admin-script',
-            CYNET_REG_PLUGIN_URL . 'assets/js/admin.js',
+            REG_PLUGIN_URL . 'assets/js/admin.js',
             array('jquery'),
-            CYNET_REG_VERSION,
+            REG_VERSION,
             true
         );
     }
@@ -156,9 +156,9 @@ class Cynet_Registration_Manager {
 /**
  * Initialize the plugin
  */
-function cynet_registration_init() {
-    return Cynet_Registration_Manager::get_instance();
+function registration_init() {
+    return Registration_Manager::get_instance();
 }
 
 // Start the plugin
-cynet_registration_init();
+registration_init();
