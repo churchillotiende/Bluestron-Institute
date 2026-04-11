@@ -4,8 +4,8 @@
  * Plugin URI: https://bluestroninstitute.com
  * Description: A lightweight, SEO-friendly registration system that captures user data, stores it in the database, and sends email notifications.
  * Version: 1.0.0
- * Author: Bluestron Institute
- * Author URI: https://bluestroninstitute.com
+ * Author: Churchill Otiende
+ * Author URI:https://oteemedia.vercel.app
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: training-course-registration
