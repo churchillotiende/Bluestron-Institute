@@ -1,0 +1,97 @@
+/* Training Course Registration - Admin Styles */
+
+:root {
+    --tcr-primary: #1A1A6E;
+    --tcr-accent: #E8401C;
+    --tcr-gradient: linear-gradient(135deg, #1A1A6E 0%, #E8401C 100%);
+}
+
+.tcr-admin-wrap {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tcr-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.tcr-stat-card {
+    background: var(--tcr-gradient);
+    padding: 20px;
+    border-radius: 8px;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tcr-stat-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    opacity: 0.9;
+    font-weight: 600;
+}
+
+.tcr-stat-card p {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.tcr-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.tcr-badge-pending {
+    background: #FF9800;
+    color: white;
+}
+
+.tcr-badge-active {
+    background: #4CAF50;
+    color: white;
+}
+
+.tcr-badge-inactive {
+    background: #f44336;
+    color: white;
+}
+
+.tcr-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.tcr-verified {
+    color: #4CAF50;
+    font-weight: 600;
+}
+
+.tcr-not-verified {
+    color: #FF9800;
+    font-weight: 600;
+}
+
+.tcr-settings-section {
+    background: white;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.tcr-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    color: var(--tcr-primary);
+}
